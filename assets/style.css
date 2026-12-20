@@ -98,35 +98,42 @@ h3{font:600 24px/1.2 var(--display);letter-spacing:-.008em;margin-bottom:12px;te
 .log .memory,.log .log{font-family:var(--mono);font-size:13px;letter-spacing:0}
 @media (min-width:980px){.trace{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);align-items:start}.log{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* bubbles on the hero video, in the style of Fig. 1 of the paper */
-#heroStage{position:relative}
-.task{position:absolute;left:16px;top:16px;max-width:calc(100% - 32px);background:rgba(255,255,255,.92);color:var(--ink);font-size:14px;line-height:1.3;padding:6px 11px;border-radius:8px}
-.bubble{position:absolute;top:var(--y);width:max-content;max-width:38%;transform:translateY(-82%);background:#fbf6ea;border:2px solid #d8c59c;color:var(--ink);font-family:var(--mono);font-size:clamp(12px,1.25vw,16px);line-height:1.4;letter-spacing:0;padding:12px 16px;text-align:left}
+/* bubbles on the hero video, in the style of Fig. 1 of the paper. Sizes follow the width of the video (cqw). */
+#heroStage{position:relative;container-type:inline-size}
+#heroStage video{transition:filter .25s}
+#heroStage.holding video{filter:brightness(.72)}
+.task,.clock{position:absolute;top:1.4cqw;background:rgba(255,255,255,.92);color:var(--ink);font-size:clamp(10px,1.25cqw,14px);line-height:1.3;padding:.5cqw 1cqw;border-radius:8px}
+.task{left:1.4cqw;max-width:62cqw}
+.clock{right:1.4cqw;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:.7cqw;overflow:hidden}
+.clock:empty{display:none}
+.holding .clock{background:var(--ink);color:#fff;font-weight:600;font-size:clamp(11px,1.5cqw,17px);padding:.7cqw 1.2cqw}
+.ic{display:inline-block;width:.9em;height:.9em}
+.ic.play{background:currentColor;clip-path:polygon(10% 0,100% 50%,10% 100%)}
+.ic.pause{background:linear-gradient(90deg,currentColor 0 35%,transparent 35% 65%,currentColor 65%)}
+/* the bar under "Paused" empties over the time the line is shown */
+.clock i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#fff;transform-origin:left;animation:drain linear forwards}
+@keyframes drain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.bubble{position:absolute;top:var(--y);width:max-content;max-width:30cqw;transform:translateY(-96%);background:#fbf6ea;border:max(1.5px,.17cqw) solid #d8c59c;color:var(--ink);font-family:var(--mono);font-size:clamp(9px,1.3cqw,16px);line-height:1.35;letter-spacing:0;padding:.9cqw 1.3cqw;text-align:left}
 .bubble[hidden]{display:none}
-.bubble.r{left:calc(var(--x) + 5%)}
-.bubble.l{right:calc(100% - var(--x) + 5%)}
-.bubble .bk{display:block;font-family:var(--text);font-size:12px;color:#8a7a55;margin-bottom:3px}
-.bubble.speech{border-radius:14px}
-.bubble.thought{border-radius:34px;padding:14px 22px}
+.bubble.r{left:calc(var(--x) + 4cqw)}
+.bubble.l{right:calc(100% - var(--x) + 4cqw)}
+.bubble .bk{display:block;font-family:var(--text);font-size:.78em;color:#8a7a55;margin-bottom:.15em}
+.bubble.speech{border-radius:1.2cqw}
+.bubble.thought{border-radius:2.8cqw;padding:1.1cqw 1.8cqw}
 .bubble::before,.bubble::after{content:"";position:absolute}
 /* speech: a tail that points at the robot's head */
-.bubble.speech::before{bottom:-15px;width:22px;height:15px;background:#d8c59c}
-.bubble.speech::after{bottom:-10px;width:16px;height:12px;background:#fbf6ea}
-.bubble.speech.r::before{left:14px;clip-path:polygon(0 100%,35% 0,100% 0)}
-.bubble.speech.r::after{left:19px;clip-path:polygon(0 100%,35% 0,100% 0)}
-.bubble.speech.l::before{right:14px;clip-path:polygon(100% 100%,0 0,65% 0)}
-.bubble.speech.l::after{right:19px;clip-path:polygon(100% 100%,0 0,65% 0)}
+.bubble.speech::before{bottom:-1.3cqw;width:1.9cqw;height:1.3cqw;background:#d8c59c}
+.bubble.speech::after{bottom:-.9cqw;width:1.4cqw;height:1.05cqw;background:#fbf6ea}
+.bubble.speech.r::before{left:1.2cqw;clip-path:polygon(0 100%,35% 0,100% 0)}
+.bubble.speech.r::after{left:1.6cqw;clip-path:polygon(0 100%,35% 0,100% 0)}
+.bubble.speech.l::before{right:1.2cqw;clip-path:polygon(100% 100%,0 0,65% 0)}
+.bubble.speech.l::after{right:1.6cqw;clip-path:polygon(100% 100%,0 0,65% 0)}
 /* thought: two small circles toward the head */
-.bubble.thought::before{bottom:-17px;width:14px;height:14px;border-radius:50%;background:#fbf6ea;border:2px solid #d8c59c}
-.bubble.thought::after{bottom:-29px;width:8px;height:8px;border-radius:50%;background:#fbf6ea;border:2px solid #d8c59c}
-.bubble.thought.r::before{left:18px}.bubble.thought.r::after{left:6px}
-.bubble.thought.l::before{right:18px}.bubble.thought.l::after{right:6px}
-@media (max-width:700px){
-  .task{left:8px;top:8px;font-size:11px;padding:4px 7px}
-  .bubble,.bubble.l,.bubble.r{left:3%;right:3%;top:auto;bottom:3%;width:auto;max-width:none;transform:none;font-size:11px;padding:8px 11px;border-radius:12px}
-  .bubble::before,.bubble::after{display:none}
-  .bubble .bk{font-size:10px}
-}
+.bubble.thought::before{bottom:-1.5cqw;width:1.2cqw;height:1.2cqw;border-radius:50%;background:#fbf6ea;border:max(1.5px,.17cqw) solid #d8c59c}
+.bubble.thought::after{bottom:-2.5cqw;width:.7cqw;height:.7cqw;border-radius:50%;background:#fbf6ea;border:max(1.5px,.17cqw) solid #d8c59c}
+.bubble.thought.r::before{left:1.5cqw}.bubble.thought.r::after{left:.5cqw}
+.bubble.thought.l::before{right:1.5cqw}.bubble.thought.l::after{right:.5cqw}
+@media (max-width:700px){.bubble{max-width:38cqw;font-size:clamp(8.5px,2.3cqw,13px);transform:translateY(-62%);padding:1.4cqw 2cqw}.bubble.thought{padding:1.6cqw 2.6cqw;border-radius:4cqw}.task{font-size:clamp(9px,2.3cqw,12px);max-width:58cqw}.clock{font-size:clamp(9px,2.3cqw,12px)}.holding .task{display:none}}
 
 /* summary */
 .big{font:600 24px/1.25 var(--display);letter-spacing:-.008em;text-align:center;text-wrap:balance}

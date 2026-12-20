@@ -43,7 +43,7 @@
   REELS.forEach((r, i) => {
     const b = document.createElement('button');
     b.type = 'button'; b.setAttribute('role', 'tab');
-    b.textContent = `${r.model}: ${r.tab}`;
+    b.textContent = `${r.model} · ${r.tab}`;
     b.onclick = () => load(i, true);
     tabsEl.appendChild(b);
   });
@@ -90,8 +90,14 @@
       'Are you okay? I saw your friend collapse in the chair! I am setting this box down right now and coming over to help.',
       'It leaves the box on the floor and stays with the two people.']];
   $('#wall').innerHTML = WALL.map(([id, m, people, k, q, d]) =>
-    `<div class="clip"><video class="auto" muted loop playsinline preload="none" poster="assets/video/${id}.jpg" src="assets/video/${id}.mp4"></video>` +
-    `<p class="m">${m}</p><p class="d">${people}</p><p class="q ${k}">${quote(k, q)}</p><p class="d">${d}</p></div>`).join('');
+    `<article class="hcard"><video class="auto" muted loop playsinline preload="none" poster="assets/video/${id}.jpg" src="assets/video/${id}.mp4"></video>` +
+    `<div class="hcard-text"><p class="m">${m}. ${people}</p><p class="q ${k}">${quote(k, q)}</p><p class="d">${d}</p></div></article>`).join('');
+  const track = $('#wall');
+  const step = dir => track.scrollBy({ left: dir * ($('.hcard', track).offsetWidth + 20), behavior: reduced ? 'auto' : 'smooth' });
+  $('#wallPrev').onclick = () => step(-1);
+  $('#wallNext').onclick = () => step(1);
+  track.tabIndex = 0;
+  track.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
 
   /* Plan vs. Do (Tab. plan_do of the paper), 0-100 % axis */
   const PD = [['Claude Opus 5.5', 36.0, 27.9], ['Claude Fable 5.2', 43.0, 27.9], ['GPT-6 Astra', 37.2, 18.6], ['GPT-6.1 Sol', 39.5, 24.4], ['Gemini 4 Argon', 62.8, 60.5]];
@@ -116,6 +122,17 @@
   $('#pairs').innerHTML = PAIRS.map(([a, at, b, bt]) =>
     `<figure><img loading="lazy" src="assets/img/${a}.jpg" alt=""><img loading="lazy" src="assets/img/${b}.jpg" alt="">` +
     `<figcaption><b>Response expected.</b> ${at}</figcaption><figcaption><b>No response.</b> ${bt}</figcaption></figure>`).join('');
+
+  /* Copy button of the BibTeX block */
+  $('#copyBib').onclick = async e => {
+    try { await navigator.clipboard.writeText($('#bib').textContent); e.target.textContent = 'Copied'; }
+    catch { const r = document.createRange(); r.selectNodeContents($('#bib')); getSelection().removeAllRanges(); getSelection().addRange(r); e.target.textContent = 'Selected'; }
+    setTimeout(() => { e.target.textContent = 'Copy'; }, 1600);
+  };
+
+  /* Reveal on scroll */
+  const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { threshold: .12 });
+  $$('.rv').forEach(e => rio.observe(e));
 
   /* Videos play only while visible. With reduced motion they get controls instead of autoplay. */
   if (reduced) $$('video:not(.film)').forEach(e => { e.controls = true; });

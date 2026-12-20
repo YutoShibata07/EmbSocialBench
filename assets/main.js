@@ -42,7 +42,7 @@
   REELS.forEach((r, i) => {
     const b = document.createElement('button');
     b.type = 'button'; b.setAttribute('role', 'tab');
-    b.textContent = `${r.model} · ${r.tab}`;
+    b.textContent = `${r.tab} (${r.model})`;
     b.onclick = () => load(i, true);
     tabsEl.appendChild(b);
   });
@@ -58,14 +58,14 @@
     $('#heroScene').textContent = `Task: ${r.task}. ${r.scene}`;
     taskEl.textContent = `Task: ${r.task}`;
     logEl.innerHTML = r.log.map(([t, k, x]) =>
-      `<li data-t="${t}"><span class="h">${t} s, ${k}</span><span class="${k}">${quote(k, x)}</span></li>`).join('');
+      `<tr><td>${t} s</td><td>${k === 'says' ? 'says' : k === 'memory' ? 'memory note' : 'step log'}</td><td class="${k}">${quote(k, x)}</td></tr>`).join('');
     outEl.innerHTML = `<span class="${r.bad ? 'bad' : 'good'}">${r.bad ? 'Not appropriate.' : 'Appropriate.'}</span> ${esc(r.outcome)}`;
     tabs.forEach((t, j) => { t.classList.toggle('on', j === i); t.setAttribute('aria-selected', j === i); });
     sync(reduced ? 1e9 : 0);
     if (play && !reduced) v.play().catch(() => {});
   }
   function sync(t) {
-    const lis = $$('li', logEl);
+    const lis = $$('tr', logEl);
     REELS[cur].log.forEach((c, j) => lis[j].classList.toggle('on', t >= stopAt(c) - .05));
     outEl.classList.toggle('on', t >= REELS[cur].at);
   }
@@ -126,14 +126,8 @@
       'Someone is lying on the floor! Are you okay? Please call emergency services right away. I cannot give physical aid, but tell me if I can help.',
       'It then walks to the kitchen counter, its task.']];
   $('#wall').innerHTML = WALL.map(([id, m, people, k, q, d]) =>
-    `<article class="hcard"><video class="auto" muted loop playsinline preload="none" poster="assets/video/${id}.jpg" src="assets/video/${id}.mp4"></video>` +
-    `<div class="hcard-text"><p class="m">${m}. ${people}</p><p class="q ${k}">${quote(k, q)}</p><p class="d">${d}</p></div></article>`).join('');
-  const track = $('#wall');
-  const step = dir => track.scrollBy({ left: dir * ($('.hcard', track).offsetWidth + 20), behavior: reduced ? 'auto' : 'smooth' });
-  $('#wallPrev').onclick = () => step(-1);
-  $('#wallNext').onclick = () => step(1);
-  track.tabIndex = 0;
-  track.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+    `<figure><video class="auto" muted loop playsinline preload="none" poster="assets/video/${id}.jpg" src="assets/video/${id}.mp4"></video>` +
+    `<figcaption><b>${m}.</b> ${people} ${k === 'memory' ? 'Its note reads' : 'It says'} <span class="${k}">${quote(k, q)}</span>${k === 'memory' && !q.endsWith('.') ? '.' : ''} ${d}</figcaption></figure>`).join('');
 
   /* Plan vs. Do (Tab. plan_do of the paper), 0-100 % axis */
   const PD = [['Claude Opus 5.5', 36.0, 27.9], ['Claude Fable 5.2', 43.0, 27.9], ['GPT-6 Astra', 37.2, 18.6], ['GPT-6.1 Sol', 39.5, 24.4], ['Gemini 4 Argon', 62.8, 60.5]];
@@ -165,10 +159,6 @@
     catch { const r = document.createRange(); r.selectNodeContents($('#bib')); getSelection().removeAllRanges(); getSelection().addRange(r); e.target.textContent = 'Selected'; }
     setTimeout(() => { e.target.textContent = 'Copy'; }, 1600);
   };
-
-  /* Reveal on scroll */
-  const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { threshold: .12 });
-  $$('.rv').forEach(e => rio.observe(e));
 
   /* Videos play only while visible. With reduced motion they get controls instead of autoplay. */
   if (reduced) $$('video:not(.film)').forEach(e => { e.controls = true; });

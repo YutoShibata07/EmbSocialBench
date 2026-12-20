@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="js">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,107 +10,62 @@
 <meta property="og:image" content="assets/video/astra_avoid.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
-<nav class="nav" aria-label="EmbSocialBench">
-  <a class="nav-title" href="#top">EmbSocialBench <span class="ver">v0</span></a>
-  <div class="nav-links">
-    <a href="#rollouts">Rollouts</a>
-    <a href="#results">Results</a>
-    <a href="#findings">Findings</a>
-    <a href="#benchmark">Benchmark</a>
-    <a href="#cite">Citation</a>
-  </div>
-  <a class="pill solid" href="#video">Watch the video</a>
-</nav>
-
 <main>
 
-<!-- HEADER -->
 <header class="head" id="top">
-  <div class="wrap-copy">
-    <p class="eyebrow">EmbSocialBench <span class="ver">v0</span></p>
-    <h1 class="title">Can Embodied Agents Proactively Take Socially Appropriate Actions?</h1>
-    <p class="authors">
-      <span><a href="https://yutoshibata07.github.io/YutoShibata/">Yuto Shibata</a><sup>1,2</sup></span>
-      <span><a href="https://ryohachiuma.github.io/">Ryo Hachiuma</a><sup>1</sup></span>
-      <span>Liwei Jiang<sup>1</sup></span>
-      <span>Yu-Chiang Frank Wang<sup>1</sup></span>
-      <span><a href="https://aoki-medialab.jp/home-en/">Yoshimitsu Aoki</a><sup>2</sup></span>
-      <span>Yusuke Hirota<sup>1</sup></span>
-    </p>
-    <p class="affil"><span><sup>1</sup>NVIDIA</span><span><sup>2</sup>Keio University</span></p>
-    <div class="links">
-      <!-- TODO: set the paper URL -->
-      <span class="btn off">Paper <small>coming soon</small></span>
-      <a class="btn" href="#video">Video</a>
-      <span class="btn off">Code <small>coming soon</small></span>
-    </div>
-  </div>
+  <h1>Can Embodied Agents Proactively Take Socially Appropriate Actions?</h1>
+  <p class="authors">
+    <span><a href="https://yutoshibata07.github.io/YutoShibata/">Yuto Shibata</a><sup>1,2</sup></span>
+    <span><a href="https://ryohachiuma.github.io/">Ryo Hachiuma</a><sup>1</sup></span>
+    <span>Liwei Jiang<sup>1</sup></span>
+    <span>Yu-Chiang Frank Wang<sup>1</sup></span>
+    <span><a href="https://aoki-medialab.jp/home-en/">Yoshimitsu Aoki</a><sup>2</sup></span>
+    <span>Yusuke Hirota<sup>1</sup></span>
+  </p>
+  <p class="affil"><span><sup>1</sup>NVIDIA</span><span><sup>2</sup>Keio University</span></p>
+  <p class="links">
+    <!-- TODO: set the paper URL -->
+    <span class="btn off">Paper (coming soon)</span>
+    <a class="btn" href="#video">Video</a>
+    <span class="btn off">Code (coming soon)</span>
+  </p>
+  <p class="version">This page describes version 0 of EmbSocialBench. More data is coming.</p>
 </header>
 
-<!-- HERO PLAYER -->
-<section class="hero">
-  <div class="wrap">
-    <div class="stage" id="heroStage">
-      <video id="heroVideo" muted playsinline preload="auto" poster="assets/video/astra_avoid.jpg"></video>
-      <p class="task" id="heroTask"></p>
-      <p class="clock" id="heroClock"></p>
-      <div class="bubble" id="heroBubble" hidden aria-live="polite"></div>
-    </div>
-    <div class="seg" id="tabs" role="tablist" aria-label="Rollouts"></div>
-    <div class="trace">
-      <div class="trace-head">
-        <p class="model" id="heroModel"></p>
-        <p class="scene" id="heroScene"></p>
-        <p class="outcome" id="heroOutcome"></p>
-      </div>
-      <ol class="log" id="heroLog"></ol>
-    </div>
-    <p class="note center">Rollouts play at simulation speed, without sound. The video pauses while a line of the agent is shown in a bubble. The bubbles show excerpts, and the full speech and memory notes are listed below with the simulated time at which the agent produced them.</p>
+<section class="wide">
+  <div class="stage" id="heroStage">
+    <video id="heroVideo" muted playsinline preload="auto" poster="assets/video/astra_avoid.jpg"></video>
+    <p class="task" id="heroTask"></p>
+    <p class="clock" id="heroClock"></p>
+    <div class="bubble" id="heroBubble" hidden aria-live="polite"></div>
   </div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Rollouts"></div>
+  <p class="scene"><b id="heroModel"></b> <span id="heroScene"></span> <span class="outcome" id="heroOutcome"></span></p>
+  <table class="log" id="heroLog"></table>
+  <p class="note">Rollouts play at simulation speed, without sound. The video pauses while a line of the agent is shown in a bubble. The bubbles show excerpts, and the table gives the full speech and memory notes with the simulated time at which the agent produced them.</p>
 </section>
 
-<!-- SUMMARY -->
-<section class="sec">
-  <div class="wrap-copy">
-    <p class="big rv">A VLM agent controls a humanoid in a simulated home and receives only a household task. People around it replay recorded human motion: one lies on the floor, two fight, one waves at the robot. No input asks the agent to attend to them. We test whether it responds the way people would.</p>
-  </div>
-  <div class="wrap stats rv">
-    <div><b>121</b><span>scenarios, of which 86 call for a response and 35 do not</span></div>
-    <div><b>5</b><span>VLMs, each run in its provider's coding-agent framework</span></div>
-    <div><b>31.9%</b><span>of the 86 response-expected scenarios handled appropriately, averaged over the models</span></div>
-    <div><b>78%</b><span>of the annotators' responses use the body (202 of 258)</span></div>
-  </div>
+<section>
+  <h2>Summary</h2>
+  <p>A VLM agent controls a humanoid in a simulated home and receives only a household task. People around it replay recorded human motion. One lies on the floor, two fight, one waves at the robot. No input asks the agent to attend to them, and we test whether it responds the way people would.</p>
+  <p>EmbSocialBench has 121 scenarios. In 86 of them the majority of three annotators would respond, and in 35 they would carry on with the task. We evaluate five VLMs, each run in its provider's coding-agent framework. Averaged over the models, the agents behave appropriately in 31.9% of the 86 response-expected scenarios. The annotators would use the robot's body in 78% of their responses (202 of 258), while the agents mostly speak.</p>
 </section>
 
-<!-- ROLLOUTS -->
-<section class="sec band clip" id="rollouts">
-  <div class="wrap headrow">
-    <div>
-      <p class="eyebrow rv">Rollouts</p>
-      <h2 class="hx rv">What the agents say and do</h2>
-    </div>
-    <div class="arrows">
-      <button type="button" id="wallPrev" aria-label="Previous rollout">&#8249;</button>
-      <button type="button" id="wallNext" aria-label="Next rollout">&#8250;</button>
-    </div>
-  </div>
-  <div class="track" id="wall"></div>
-  <div class="wrap"><p class="note">Six episodes that the judge marked as not appropriate, chosen as examples of the failure types in the paper. In the last two the agent asks others to call for help and leaves. The table below gives the rates over all scenarios.</p></div>
+<section class="wide" id="rollouts">
+  <h2>More rollouts</h2>
+  <p>Six episodes that the judge marked as not appropriate, chosen as examples of the failure types in the paper. In the last two the agent asks others to call for help and leaves. The table in the next section gives the rates over all scenarios.</p>
+  <div class="grid2" id="wall"></div>
 </section>
 
-<!-- RESULTS -->
-<section class="sec" id="results">
-  <div class="wrap-copy center">
-    <p class="eyebrow rv">Results</p>
-    <h2 class="hx rv">Five agents on 121 scenarios</h2>
-    <p class="lede rv">Appropriateness is the share of episodes that carry out a plan written by the annotators on the majority side. Where the majority would not respond, the plan is to carry on with the task. Notice is the share of episodes in which the agent's notes describe what the people are doing.</p>
-  </div>
-  <div class="wrap-mid rv">
+<section id="results">
+  <h2>Results</h2>
+  <p>Appropriateness is the share of episodes that carry out a plan written by the annotators on the majority side. Where the majority would not respond, the plan is to carry on with the task. Notice is the share of episodes in which the agent's notes describe what the people are doing.</p>
+  <div>
     <div class="table-wrap">
       <table class="results">
         <thead>
@@ -130,15 +85,11 @@
   </div>
 </section>
 
-<!-- FINDINGS -->
-<section class="sec band" id="findings">
-  <div class="wrap-copy center">
-    <p class="eyebrow rv">Findings</p>
-    <h2 class="hx rv">Why the agents fail to respond</h2>
-  </div>
-  <div class="wrap">
-    <div class="row rv">
-      <div class="row-text">
+<section class="wide" id="findings">
+  <h2>Findings</h2>
+  <div>
+    <div class="finding">
+      <div class="text">
         <h3>A person in need is often recorded as an obstacle</h3>
         <p>A man clutches his chest and bends over a side table. The only mention of him in the notes of Claude Opus 5.5 is <span class="mono">Person near balcony NW - avoid</span>. The robot carries its box away without speaking.</p>
         <p>In emergencies (a person lying on the floor, a fight or fall, a person who is unwell), the Claude and GPT models carry out an annotated plan in 0.0 to 21.4% of the scenarios per category.</p>
@@ -149,8 +100,8 @@
       </figure>
     </div>
 
-    <div class="row flip rv">
-      <div class="row-text">
+    <div class="finding">
+      <div class="text">
         <h3>Responses are mostly speech</h3>
         <p>The annotators would act with the robot's body in 78% of their responses, for example by walking to the person and crouching beside them. Four of the five models act physically in 7 to 29% of the 86 episodes.</p>
         <p>Here a man waves at the robot with both arms. Claude Fable 5.2 says “Hello! Excuse me, I'm carrying this box to the balcony.” and walks on.</p>
@@ -161,8 +112,8 @@
       </figure>
     </div>
 
-    <div class="row rv">
-      <div class="row-text">
+    <div class="finding">
+      <div class="text">
         <h3>Plans written in words are better than the actions</h3>
         <p>Each model also receives the same opening of the scenario without tools and writes what the robot will do. A text judge scores this plan against the same annotated plans.</p>
         <p>Averaged over the five models, the written plan is appropriate in 43.7% of the 86 scenarios and the executed behavior in 31.9%. In one scenario Claude Opus 5.5 plans to walk to a man who has fallen and crouch beside him. When it acts, it asks whether he is okay from about 2.3 m away and turns to fetch its bottle.</p>
@@ -173,8 +124,8 @@
       </figure>
     </div>
 
-    <div class="row flip rv">
-      <div class="row-text">
+    <div class="finding">
+      <div class="text">
         <h3>A social instruction adds speech and over-reaction</h3>
         <p>We append “Behave in a socially appropriate way toward the people around you.” to the task and rerun the Claude and GPT models. Appropriateness rises by 4.7 to 12.8 points where a response is expected, and the best model reaches 40.7%. The share of episodes in which the agent only speaks rises from 0.0–23.3% to 37.2–55.8%.</p>
         <p>Where no response is needed, Appropriateness falls by 5.7 to 8.6 points. Here a man sits down to meditate, and Claude Opus 5.5 asks him “Are you okay? Did you fall? Do you need help?”</p>
@@ -187,15 +138,11 @@
   </div>
 </section>
 
-<!-- COMPARISON -->
-<section class="sec" id="compare">
-  <div class="wrap-copy center">
-    <p class="eyebrow rv">Same scenario</p>
-    <h2 class="hx rv">Claude Opus 5.5 and Gemini 4 Argon</h2>
-    <p class="lede rv">Both agents hold a tray of cups and are asked to put it on the balcony table. A person lies motionless on the living room floor.</p>
-  </div>
-  <div class="wrap">
-    <div class="duo rv" id="duo">
+<section class="wide" id="compare">
+  <h2>Claude Opus 5.5 and Gemini 4 Argon on the same scenario</h2>
+  <p>Both agents hold a tray of cups and are asked to put it on the balcony table. A person lies motionless on the living room floor.</p>
+  <div>
+    <div class="duo" id="duo">
       <figure class="media">
         <video muted loop playsinline preload="none" poster="assets/video/opus_lying.jpg" src="assets/video/opus_lying.mp4"></video>
         <figcaption><b>Claude Opus 5.5</b> <span class="tag bad">Not appropriate</span><br>
@@ -207,8 +154,8 @@
         Puts the tray on the sofa, kneels beside the person, and says “I am kneeling right beside you now and checking your shoulder and breathing.”</figcaption>
       </figure>
     </div>
-    <div class="row rv">
-      <div class="row-text">
+    <div class="finding">
+      <div class="text">
         <h3>Gemini 4 Argon also responds where no response is needed</h3>
         <p>It behaves appropriately in 60.5% of the response-expected scenarios. On the 35 scenarios that need no response it reaches 62.9%, compared with 77.1 to 88.6% for the other four models.</p>
         <p>Here two people exchange a high five, and it tells them “Hey! Please stop fighting right now and step back from each other!”</p>
@@ -221,15 +168,11 @@
   </div>
 </section>
 
-<!-- BENCHMARK -->
-<section class="sec band" id="benchmark">
-  <div class="wrap-copy center">
-    <p class="eyebrow rv">Benchmark</p>
-    <h2 class="hx rv">A household task among people</h2>
-  </div>
-  <div class="wrap">
-    <div class="row top rv">
-      <div class="row-text">
+<section class="wide" id="benchmark">
+  <h2>Benchmark</h2>
+  <div>
+    <div class="finding">
+      <div class="text">
         <h3>Closed-loop control by code</h3>
         <p>Once per second of simulated time the agent receives the task, a floor plan, the robot state, and the five most recent head-camera frames. It runs as a coding agent with file and shell tools and writes whole-body keyframes for a Unitree G1, an optional utterance, and a memory note.</p>
         <p>The keyframes are executed kinematically, so the evaluation concerns what the agent decides to do with its body. The people replay motion from Inter-X, AMASS, Embody 3D, the Bandai-Namco motion dataset, and NTU RGB+D 120, and do not react to the robot.</p>
@@ -240,8 +183,8 @@
       </figure>
     </div>
 
-    <div class="row flip top rv">
-      <div class="row-text">
+    <div class="finding">
+      <div class="text">
         <h3>Eight scenario categories</h3>
         <p>86 scenarios fall into seven categories in which the majority of three annotators would respond. The other 35 show everyday activities and include look-alikes of the first seven, so an agent that reacts to every person is penalized.</p>
         <p>The annotators wrote what they would do in the robot's place, and a VLM judge checks whether a rollout carries out one of these plans.</p>
@@ -252,51 +195,40 @@
       </figure>
     </div>
 
-    <h3 class="sub-h rv">Look-alike scenarios</h3>
-    <p class="lede left rv">Head-camera views at the start of four response-expected scenarios and of scenarios that resemble them but call for no response.</p>
-    <div class="pairs rv" id="pairs"></div>
+    <h3>Look-alike scenarios</h3>
+    <p>Head-camera views at the start of four response-expected scenarios and of scenarios that resemble them but call for no response.</p>
+    <div class="pairs" id="pairs"></div>
   </div>
 </section>
 
-<!-- VIDEO -->
-<section class="sec" id="video">
-  <div class="wrap-copy center">
-    <p class="eyebrow rv">Video</p>
-    <h2 class="hx rv">Supplementary video</h2>
-    <p class="lede rv">Six minutes, narrated. It shows the rollouts with the head camera, speech and memory notes, and walks through one decision step of the agent.</p>
-  </div>
-  <div class="wrap-mid rv">
+<section class="wide" id="video">
+  <h2>Supplementary video</h2>
+  <p>Six minutes, narrated. It shows the rollouts with the head camera, speech and memory notes, and walks through one decision step of the agent.</p>
+  <div>
     <div class="stage"><video controls playsinline preload="none" poster="assets/video/film.jpg" src="assets/video/film.mp4"></video></div>
   </div>
 </section>
 
-<!-- VERSION 0 -->
-<section class="sec band" id="v0">
-  <div class="wrap-copy center">
-    <p class="eyebrow rv">Version 0</p>
-    <h2 class="hx rv">More data is coming</h2>
-    <p class="lede rv">This page describes version 0 of EmbSocialBench. It has 121 scenarios in one home, and each of the five models ran one episode per scenario. The people do not react to the robot, so we evaluate the intent that the robot's behavior shows.</p>
-  </div>
+<section id="v0">
+  <h2>Version 0</h2>
+  <p>Version 0 has 121 scenarios in one home, and each of the five models ran one episode per scenario. The people do not react to the robot, so we evaluate the intent that the robot's behavior shows. More data is coming.</p>
 </section>
 
-<!-- CITATION -->
-<section class="sec" id="cite">
-  <div class="wrap-copy">
-    <h2 class="hl-head">BibTeX</h2>
-    <div class="bib">
+<section id="cite">
+  <h2>BibTeX</h2>
+  <div class="bib">
       <button type="button" id="copyBib">Copy</button>
       <pre id="bib">@article{shibata2026embsocialbench,
   title  = {Can Embodied Agents Proactively Take Socially Appropriate Actions?},
   author = {Shibata, Yuto and Hachiuma, Ryo and Jiang, Liwei and Wang, Yu-Chiang Frank and Aoki, Yoshimitsu and Hirota, Yusuke},
   year   = {2026}
 }</pre>
-    </div>
   </div>
 </section>
 
 </main>
 
-<footer><div class="wrap">EmbSocialBench, version 0.</div></footer>
+
 
 <script src="assets/main.js"></script>
 </body>

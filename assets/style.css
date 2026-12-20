@@ -188,3 +188,20 @@ section{margin-top:0;padding-top:72px}
 .task .fail{display:block;color:var(--bad);font-weight:600}
 .clock{font-size:clamp(11px,1.4cqw,16px);border-radius:8px}
 @media (max-width:700px){.task{font-size:clamp(10.5px,3cqw,14px);max-width:74cqw}}
+
+/* smaller overall scale */
+header,section,.topbar{width:min(940px,calc(100% - 40px))}
+body{font-size:16px}
+h2{font-size:24px}
+h3{font-size:19px}
+.authors{font-size:17px}
+.results tbody td{font-size:16px}
+.results th,.results td{padding:9px 12px}
+section{padding-top:56px}
+.head{padding-top:48px}
+@media (min-width:735px){h1{font-size:44px}}
+@media (min-width:1000px){
+  section:not(.full){grid-template-columns:180px minmax(0,1fr);column-gap:24px;margin-top:56px;padding-top:30px}
+  section:not(.full)>h2{font-size:21px}
+  .finding{gap:24px}
+}

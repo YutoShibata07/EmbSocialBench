@@ -187,3 +187,9 @@ h2+div>.finding:first-child{margin-top:56px}
 #heroStage,#video .stage{max-width:700px;margin-inline:auto}
 .track figure{flex-basis:min(420px,80vw)}
 @media (min-width:900px){.finding{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+/* hero: clip buttons and the description sit above the video */
+section.full .tabs{margin-top:0}
+section.full>p.scene{margin-top:22px}
+section.full>p.outcome{margin-top:8px}
+#heroStage{margin-top:26px}

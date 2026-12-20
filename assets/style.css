@@ -193,3 +193,10 @@ section.full .tabs{margin-top:0}
 section.full>p.scene{margin-top:22px}
 section.full>p.outcome{margin-top:8px}
 #heroStage{margin-top:26px}
+
+/* two short lines above the hero video */
+.brief{display:grid;grid-template-columns:auto auto;justify-content:center;gap:4px 14px;margin-top:24px;font-size:19px;line-height:1.35;letter-spacing:-.015em}
+.brief dt{font-weight:600;color:var(--ink2)}
+.brief dt.bad{color:var(--bad)}
+.brief dd{font-weight:500}
+@media (min-width:735px){.brief{font-size:22px}}

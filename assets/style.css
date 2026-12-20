@@ -181,3 +181,9 @@ h2+div>.finding:first-child{margin-top:56px}
 .task .fail{display:block;color:var(--bad);font-weight:600}
 .clock{font-size:clamp(11px,1.4cqw,15px);border-radius:999px;right:1.6cqw;top:1.6cqw;padding:.6cqw 1.2cqw}
 @media (max-width:700px){.task{font-size:clamp(10.5px,3cqw,14px);max-width:74cqw}}
+
+/* smaller videos: the hero and the supplementary video are narrower than the column */
+:root{--w:900px}
+#heroStage,#video .stage{max-width:700px;margin-inline:auto}
+.track figure{flex-basis:min(420px,80vw)}
+@media (min-width:900px){.finding{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}

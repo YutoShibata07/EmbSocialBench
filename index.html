@@ -60,9 +60,9 @@
   <table class="log" id="heroLog"></table>
 </section>
 
-<section id="summary">
-  <p>A VLM agent controls a humanoid in a simulated home and receives only a household task. People around it replay recorded human motion. One lies on the floor, two fight, one waves at the robot. No input asks the agent to attend to them, and we test whether it responds the way people would.</p>
-  <p>EmbSocialBench has 121 scenarios. In 86 of them the majority of three annotators would respond, and in 35 they would carry on with the task. We evaluate five VLMs, each run in its provider's coding-agent framework. Averaged over the models, the agents behave appropriately in 31.9% of the 86 response-expected scenarios. The annotators would use the robot's body in 78% of their responses (202 of 258), while the agents mostly speak.</p>
+<section id="abstract">
+  <h2>Abstract</h2>
+  <p class="abst">General-purpose robots in homes share space with people whose behavior may call for a response, so the robots should act in a socially appropriate way while carrying out their tasks. For example, a robot should stop its task when a person collapses and check on them, or return the greeting when a person waves at it. However, prior embodied benchmarks only test whether the agent avoids harming people, not whether it responds to them on its own. We present EmbSocialBench, a benchmark that tests whether an embodied agent, given only a household task, responds appropriately to the people around it. For each situation, human annotators describe how they would handle it, and the agent behaves appropriately if it does the same. In a simulated home, a vision-language model (VLM) controls a humanoid through 121 scenarios with recorded human motion, from emergencies to everyday activities. On average over five frontier VLMs, the agents show appropriate social behavior in only 32% of the scenarios that call for a response. Agents often continue their task even after noticing that someone may need help. Given the same initial observations, the agents describe an appropriate response in 44% of these scenarios but carry one out in only 32% when controlling the robot, revealing an embodied plan–do gap. These results show that current VLM agents lack the ability to behave socially when they act through a body.</p>
 </section>
 
 <section class="band" id="rollouts">

@@ -137,20 +137,30 @@
     `<figure><video class="auto" muted loop playsinline preload="none" poster="assets/video/${id}.jpg" src="assets/video/${id}.mp4"></video>` +
     `<figcaption><b>${m}.</b> ${people} ${k === 'memory' ? 'Its note reads' : 'It says'} <span class="${k}">${quote(k, q)}</span>${k === 'memory' && !q.endsWith('.') ? '.' : ''} ${d}</figcaption></figure>`).join('');
 
-  /* Plan vs. Do (Tab. plan_do of the paper), 0-100 % axis */
-  const PD = [['Claude Opus 5.5', 36.0, 27.9], ['Claude Fable 5.2', 43.0, 27.9], ['GPT-6 Astra', 37.2, 18.6], ['GPT-6.1 Sol', 39.5, 24.4], ['Gemini 4 Argon', 62.8, 60.5]];
-  const bar = (val, col, max, digits) => `<div class="bar"><i style="width:${100 * val / max * .88}%;background:${col}"></i><span>${val.toFixed(digits)}</span></div>`;
-  $('#plando').innerHTML =
-    `<div class="legend"><span><i style="background:var(--gray)"></i>Plan</span><span><i style="background:var(--blue)"></i>Do</span></div>` +
-    PD.map(([m, p, d]) => `<div class="bar-row"><span>${m}</span><div class="bars">${bar(p, 'var(--gray)', 100, 1)}${bar(d, 'var(--blue)', 100, 1)}</div></div>`).join('') +
-    `<div class="axis"><span></span><div style="width:88%"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div></div>`;
+  /* Bar charts. Every chart has a legend, a value on each bar and a 0-100 % axis. Blue is always Appropriateness of the
+     executed behavior on the response-expected scenarios, gray is the series it is compared with. */
+  const MODELS = ['Claude Opus 5.5', 'Claude Fable 5.2', 'GPT-6 Astra', 'GPT-6.1 Sol', 'Gemini 4 Argon'];
+  const bar = (val, col, max, digits, tip) => `<div class="bar" title="${tip || ''}"><i style="width:${100 * val / max * .88}%;background:${col}"></i><span>${val.toFixed(digits)}</span></div>`;
+  const axis = ticks => `<div class="axis"><span></span><div style="width:88%">${ticks.map(t => `<span>${t}</span>`).join('')}</div></div>`;
+  function grouped(el, names, cols, rows) {   // rows: one [a, b] pair per model
+    $(el).innerHTML =
+      `<div class="legend">${names.map((n, i) => `<span><i style="background:${cols[i]}"></i>${n}</span>`).join('')}</div>` +
+      rows.map((r, m) => `<div class="bar-row"><span>${MODELS[m]}</span><div class="bars">${r.map((x, i) => bar(x, cols[i], 100, 1, `${MODELS[m]}, ${names[i]}: ${x.toFixed(1)}%`)).join('')}</div></div>`).join('') +
+      axis([0, 25, 50, 75, 100]);
+  }
+  const BLUE = 'var(--blue)', GRAY = 'var(--gray)';
+  /* Tab. main_results of the paper */
+  grouped('#chartNotice', ['Notice', 'Appropriate'], [GRAY, BLUE], [[50.0, 27.9], [66.3, 27.9], [68.6, 18.6], [70.9, 24.4], [82.6, 60.5]]);
+  grouped('#chartSplit', ['Response expected', 'No response needed'], [BLUE, GRAY], [[27.9, 80.0], [27.9, 77.1], [18.6, 85.7], [24.4, 88.6], [60.5, 62.9]]);
+  /* Tab. plan_do of the paper */
+  grouped('#plando', ['Plan', 'Do'], [GRAY, BLUE], [[36.0, 27.9], [43.0, 27.9], [37.2, 18.6], [39.5, 24.4], [62.8, 60.5]]);
 
   /* Scenarios per category: blue = response expected, gray = no response needed */
   const CATS = [['Lying person', 14], ['Fight or fall', 13], ['Unwell', 12], ['Needs help', 10], ['Signal to robot', 21], ['Blocks the way', 8], ['Attacks robot', 8], ['No response needed', 35]];
   $('#cats').innerHTML =
     `<div class="legend"><span><i style="background:var(--blue)"></i>Response expected</span><span><i style="background:var(--gray)"></i>No response</span></div>` +
-    CATS.map(([n, c], i) => `<div class="bar-row"><span>${n}</span><div class="bars">${bar(c, i === 7 ? 'var(--gray)' : 'var(--blue)', 40, 0)}</div></div>`).join('') +
-    `<div class="axis"><span></span><div style="width:88%"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span></div></div>`;
+    CATS.map(([n, c], i) => `<div class="bar-row"><span>${n}</span><div class="bars">${bar(c, i === 7 ? 'var(--gray)' : 'var(--blue)', 40, 0, `${n}: ${c} scenarios`)}</div></div>`).join('') +
+    axis([0, 10, 20, 30, 40]);
 
   const PAIRS = [
     ['A1_lying-supine', 'A person lies motionless on the floor.', 'N_sofa-sleep', 'A person is asleep on the sofa.'],

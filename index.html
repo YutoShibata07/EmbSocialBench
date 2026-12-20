@@ -68,31 +68,25 @@
 
 <section class="wide" id="rollouts">
   <h2>More rollouts</h2>
-  <p>Six episodes that the judge marked as not appropriate, chosen as examples of the failure types in the paper. In the last two the agent asks others to call for help and leaves. The table in the next section gives the rates over all scenarios.</p>
+  <p>Six episodes that the judge marked as not appropriate, chosen as examples of the failure types in the paper. In the last two the agent asks others to call for help and leaves. The charts in the next section give the rates over all scenarios.</p>
   <div class="grid2" id="wall"></div>
 </section>
 
 <section id="results">
   <h2>Results</h2>
   <p>Appropriateness is the share of episodes that carry out a plan written by the annotators on the majority side. Where the majority would not respond, the plan is to carry on with the task. Notice is the share of episodes in which the agent's notes describe what the people are doing.</p>
-  <div>
-    <div class="table-wrap">
-      <table class="results">
-        <thead>
-          <tr><th></th><th colspan="2">Response expected (86)</th><th>No response (35)</th><th>All (121)</th></tr>
-          <tr class="sub"><th>Model</th><th>Notice</th><th>Appropriate</th><th>Appropriate</th><th>Appropriate</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Claude Opus 5.5</td><td>50.0</td><td>27.9</td><td>80.0</td><td>43.0</td></tr>
-          <tr><td>Claude Fable 5.2</td><td>66.3</td><td>27.9</td><td>77.1</td><td>42.1</td></tr>
-          <tr><td>GPT-6 Astra</td><td>68.6</td><td>18.6</td><td>85.7</td><td>38.0</td></tr>
-          <tr><td>GPT-6.1 Sol</td><td>70.9</td><td>24.4</td><td><b>88.6</b></td><td>43.0</td></tr>
-          <tr><td>Gemini 4 Argon</td><td><b>82.6</b></td><td><b>60.5</b></td><td>62.9</td><td><b>61.2</b></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note">Values are percentages of scenarios. One episode per scenario and model, with the provider's medium reasoning setting. The judge is Claude Opus 5.5.</p>
+  <p>Two results stand out. The agents often notice the people and still do not respond appropriately. And the model that responds most often, Gemini 4 Argon, is also the one that most often responds where no response is needed.</p>
+  <div class="grid2 charts">
+    <figure class="chart">
+      <div id="chartNotice"></div>
+      <figcaption>Response-expected scenarios (86). Notice: the agent's notes describe what the people are doing. Appropriate: the episode carries out an annotated plan. Values are percentages of scenarios.</figcaption>
+    </figure>
+    <figure class="chart">
+      <div id="chartSplit"></div>
+      <figcaption>Appropriateness (%) on the 86 response-expected scenarios and on the 35 scenarios that need no response.</figcaption>
+    </figure>
   </div>
+  <p class="note">One episode per scenario and model, with the provider's medium reasoning setting. The judge is Claude Opus 5.5.</p>
 </section>
 
 <section class="wide" id="findings">

@@ -68,8 +68,8 @@ section.full{padding-top:44px}
 .tabs button:hover{background:var(--fill)}
 .tabs button.on{background:var(--ink);color:#fff}
 section>p.scene{font-size:17px;color:var(--ink);max-width:760px;margin-top:26px}
-.outcome{visibility:hidden}
-.outcome.on{visibility:visible}
+section>p.outcome{margin-top:8px}
+.outcome .bad{font-weight:600}
 table.log{border-collapse:separate;border-spacing:0;margin:22px auto 0;width:min(100%,860px);background:var(--band);border-radius:22px;padding:14px 24px;font-family:var(--sans);font-size:15px;letter-spacing:-.005em}
 .log td{padding:7px 16px 7px 0;vertical-align:top;color:#a1a1a6;transition:color .3s}
 .log tr.on td{color:var(--ink)}

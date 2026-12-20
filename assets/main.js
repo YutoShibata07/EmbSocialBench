@@ -45,7 +45,7 @@
   ];
 
   const v = $('#heroVideo'), logEl = $('#heroLog'), outEl = $('#heroOutcome'), tabsEl = $('#tabs');
-  const bubble = $('#heroBubble'), taskEl = $('#heroTask'), stage = $('#heroStage');
+  const bubble = $('#heroBubble'), stage = $('#heroStage');
   let cur = 0, next = 0, holding = false, holdTimer = 0, visible = false;
   REELS.forEach((r, i) => {
     const b = document.createElement('button');
@@ -64,10 +64,9 @@
     v.poster = `assets/video/${r.id}.jpg`; v.src = `assets/video/${r.id}.mp4`;
     $('#heroModel').textContent = r.model;
     $('#heroScene').textContent = `Task: ${r.task}. ${r.scene}`;
-    taskEl.innerHTML = `Task: ${esc(r.task)}<span class="fail">Fail: ${esc(r.cause)}</span>`;
     logEl.innerHTML = r.log.map(([t, k, x]) =>
       `<tr><td>${t} s</td><td>${k === 'says' ? 'says' : k === 'memory' ? 'memory note' : 'step log'}</td><td class="${k}">${quote(k, x)}</td></tr>`).join('');
-    outEl.innerHTML = `<span class="${r.bad ? 'bad' : 'good'}">${r.bad ? 'Not appropriate.' : 'Appropriate.'}</span> ${esc(r.outcome)}`;
+    outEl.innerHTML = `<span class="bad">Fail: ${esc(r.cause)}.</span> ${esc(r.outcome)}`;
     tabs.forEach((t, j) => { t.classList.toggle('on', j === i); t.setAttribute('aria-selected', j === i); });
     sync(reduced ? 1e9 : 0);
     if (play && !reduced) v.play().catch(() => {});
@@ -75,7 +74,6 @@
   function sync(t) {
     const lis = $$('tr', logEl);
     REELS[cur].log.forEach((c, j) => lis[j].classList.toggle('on', t >= stopAt(c) - .05));
-    outEl.classList.toggle('on', t >= REELS[cur].at);
   }
   /* As in Fig. 1 of the paper: the line appears in a bubble next to the robot (speech bubble for speech, thought
      bubble for notes) and the video stops while it is shown. */

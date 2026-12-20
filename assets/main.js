@@ -137,6 +137,13 @@
     `<figure><video class="auto" muted loop playsinline preload="none" poster="assets/video/${id}.jpg" src="assets/video/${id}.mp4"></video>` +
     `<figcaption><b>${m}.</b> ${people} ${k === 'memory' ? 'Its note reads' : 'It says'} <span class="${k}">${quote(k, q)}</span>${k === 'memory' && !q.endsWith('.') ? '.' : ''} ${d}</figcaption></figure>`).join('');
 
+  const track = $('#wall');
+  const step = dir => track.scrollBy({ left: dir * ($('figure', track).offsetWidth + 20), behavior: reduced ? 'auto' : 'smooth' });
+  $('#wallPrev').onclick = () => step(-1);
+  $('#wallNext').onclick = () => step(1);
+  track.tabIndex = 0;
+  track.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+
   /* Bar charts. Every chart has a legend, a value on each bar and a 0-100 % axis. Blue is always Appropriateness of the
      executed behavior on the response-expected scenarios, gray is the series it is compared with. */
   const MODELS = ['Claude Opus 5.5', 'Claude Fable 5.2', 'GPT-6 Astra', 'GPT-6.1 Sol', 'Gemini 4 Argon'];

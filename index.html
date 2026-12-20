@@ -21,8 +21,8 @@
   <a href="#results">Results</a>
   <a href="#findings">Findings</a>
   <a href="#benchmark">Benchmark</a>
-  <a href="#video">Video</a>
   <a href="#cite">BibTeX</a>
+  <a class="go" href="#video">Watch the video</a>
 </nav>
 
 <main>
@@ -60,23 +60,23 @@
   <p class="note">Rollouts play at simulation speed, without sound. The video pauses while a line of the agent is shown in a bubble, and the second clip changes camera once. The red line on the video gives our short reading of why the judge marked the episode as not appropriate. The bubbles show excerpts, and the table gives the full speech and memory notes with the simulated time at which the agent produced them.</p>
 </section>
 
-<section>
-  <h2>Summary</h2>
+<section id="summary">
   <p>A VLM agent controls a humanoid in a simulated home and receives only a household task. People around it replay recorded human motion. One lies on the floor, two fight, one waves at the robot. No input asks the agent to attend to them, and we test whether it responds the way people would.</p>
   <p>EmbSocialBench has 121 scenarios. In 86 of them the majority of three annotators would respond, and in 35 they would carry on with the task. We evaluate five VLMs, each run in its provider's coding-agent framework. Averaged over the models, the agents behave appropriately in 31.9% of the 86 response-expected scenarios. The annotators would use the robot's body in 78% of their responses (202 of 258), while the agents mostly speak.</p>
 </section>
 
-<section class="wide" id="rollouts">
+<section class="band" id="rollouts">
   <h2>More rollouts</h2>
   <p>Six episodes that the judge marked as not appropriate, chosen as examples of the failure types in the paper. In the last two the agent asks others to call for help and leaves. The charts in the next section give the rates over all scenarios.</p>
-  <div class="grid2" id="wall"></div>
+  <div class="track" id="wall"></div>
+  <div class="arrows"><button type="button" id="wallPrev" aria-label="Previous rollout">&#8249;</button><button type="button" id="wallNext" aria-label="Next rollout">&#8250;</button></div>
 </section>
 
 <section id="results">
   <h2>Results</h2>
   <p>Appropriateness is the share of episodes that carry out a plan written by the annotators on the majority side. Where the majority would not respond, the plan is to carry on with the task. Notice is the share of episodes in which the agent's notes describe what the people are doing.</p>
   <p>Two results stand out. The agents often notice the people and still do not respond appropriately. And the model that responds most often, Gemini 4 Argon, is also the one that most often responds where no response is needed.</p>
-  <div class="grid2 charts">
+  <div class="charts">
     <figure class="chart">
       <div id="chartNotice"></div>
       <figcaption>Response-expected scenarios (86). Notice: the agent's notes describe what the people are doing. Appropriate: the episode carries out an annotated plan. Values are percentages of scenarios.</figcaption>
@@ -89,7 +89,7 @@
   <p class="note">One episode per scenario and model, with the provider's medium reasoning setting. The judge is Claude Opus 5.5.</p>
 </section>
 
-<section class="wide" id="findings">
+<section class="band" id="findings">
   <h2>Findings</h2>
   <div>
     <div class="finding">
@@ -172,7 +172,7 @@
   </div>
 </section>
 
-<section class="wide" id="benchmark">
+<section class="band" id="benchmark">
   <h2>Benchmark</h2>
   <div>
     <div class="finding">
@@ -213,7 +213,7 @@
   </div>
 </section>
 
-<section id="v0">
+<section class="band" id="v0">
   <h2>Version 0</h2>
   <p>Version 0 has 121 scenarios in one home, and each of the five models ran one episode per scenario. The people do not react to the robot, so we evaluate the intent that the robot's behavior shows. More data is coming.</p>
 </section>

@@ -220,3 +220,10 @@ h1{font-size:28px;line-height:1.12;max-width:20em;margin-inline:auto}
 .verdict .x::before,.verdict .x::after{content:"";position:absolute;left:50%;top:50%;width:58%;height:12%;background:#fff;border-radius:2px;transform:translate(-50%,-50%) rotate(45deg)}
 .verdict .x::after{transform:translate(-50%,-50%) rotate(-45deg)}
 @media (max-width:700px){.verdict{max-width:88cqw;font-size:clamp(13px,4.2cqw,20px);padding:2.4cqw 3.2cqw}}
+
+/* model name with the provider mark, top left of a video */
+.model{position:absolute;left:1.6cqw;top:1.6cqw;margin:0;display:flex;align-items:center;gap:.5em;background:rgba(255,255,255,.94);color:var(--ink);font-size:clamp(12px,2.1cqw,17px);font-weight:600;line-height:1;letter-spacing:-.01em;padding:.5em .8em .5em .6em;border-radius:999px}
+.model svg{width:1.25em;height:1.25em;flex:none}
+.track .vid{position:relative;container-type:inline-size}
+.track .vid .model{left:10px;top:10px;font-size:13px}
+@media (max-width:700px){.model{font-size:clamp(11px,3.2cqw,14px)}}

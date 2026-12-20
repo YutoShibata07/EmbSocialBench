@@ -211,3 +211,12 @@ h1{font-size:28px;line-height:1.12;max-width:20em;margin-inline:auto}
 .bubble{font-size:clamp(11px,2.15cqw,20px);max-width:44cqw;line-height:1.3;padding:1.2cqw 1.7cqw}
 .bubble.thought{padding:1.4cqw 2.1cqw;border-radius:3.2cqw}
 @media (max-width:700px){.bubble{font-size:clamp(11px,3.3cqw,15px);max-width:58cqw;padding:1.6cqw 2.2cqw}.bubble.thought{padding:1.8cqw 2.8cqw;border-radius:4.5cqw}}
+
+/* boxed line in the middle of the paused last frame */
+.verdict{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:1.6cqw;width:max-content;max-width:76cqw;background:#fff;border:max(2px,.4cqw) solid var(--bad);border-radius:1.6cqw;padding:1.8cqw 2.6cqw;font-size:clamp(14px,3cqw,28px);line-height:1.25;font-weight:500;letter-spacing:-.015em;color:var(--ink);text-align:left}
+.verdict[hidden]{display:none}
+.verdict b{color:var(--bad);font-weight:600}
+.verdict .x{flex:none;position:relative;width:1.3em;height:1.3em;border-radius:50%;background:var(--bad)}
+.verdict .x::before,.verdict .x::after{content:"";position:absolute;left:50%;top:50%;width:58%;height:12%;background:#fff;border-radius:2px;transform:translate(-50%,-50%) rotate(45deg)}
+.verdict .x::after{transform:translate(-50%,-50%) rotate(-45deg)}
+@media (max-width:700px){.verdict{max-width:88cqw;font-size:clamp(13px,4.2cqw,20px);padding:2.4cqw 3.2cqw}}

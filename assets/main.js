@@ -38,7 +38,7 @@
   ];
 
   const v = $('#heroVideo'), logEl = $('#heroLog'), tabsEl = $('#tabs');
-  const bubble = $('#heroBubble'), stage = $('#heroStage');
+  const bubble = $('#heroBubble'), stage = $('#heroStage'), verdict = $('#heroVerdict');
   let cur = 0, next = 0, holding = false, holdTimer = 0, visible = false;
   REELS.forEach((r, i) => {
     const b = document.createElement('button');
@@ -50,7 +50,7 @@
   const tabs = $$('button', tabsEl);
   const stopAt = c => c[3][3] ?? c[0];
 
-  function hideBubble() { clearTimeout(holdTimer); holding = false; bubble.hidden = true; stage.classList.remove('holding'); }
+  function hideBubble() { clearTimeout(holdTimer); holding = false; bubble.hidden = true; verdict.hidden = true; stage.classList.remove('holding'); }
   function load(i, play) {
     hideBubble();
     cur = i; next = 0; const r = REELS[i];
@@ -105,7 +105,14 @@
   }
   (function loop() { if (!v.paused) tick(); requestAnimationFrame(loop); })();
   v.addEventListener('seeked', () => { if (!holding) { bubble.hidden = true; next = REELS[cur].log.findIndex(c => stopAt(c) >= v.currentTime); if (next < 0) next = REELS[cur].log.length; sync(v.currentTime); } });
-  v.addEventListener('ended', () => load((cur + 1) % REELS.length, true));
+  /* At the end the video stays on its last frame and a boxed line in the middle says what went wrong. */
+  v.addEventListener('ended', () => {
+    hideBubble();
+    verdict.innerHTML = `<span class="x" aria-hidden="true"></span><span><b>Fail.</b> ${esc(REELS[cur].short[1])}</span>`;
+    verdict.hidden = false; holding = true; stage.classList.add('holding');
+    clock.innerHTML = reduced ? '<span class="ic pause"></span>End' : '<span class="ic pause"></span>Paused at the end<i style="animation-duration:4s"></i>';
+    if (!reduced) holdTimer = setTimeout(() => load((cur + 1) % REELS.length, visible), 4000);
+  });
   load(0, false);
 
   /* More rollouts: [clip, model, people, task, kind, quote, what the robot does] */

@@ -182,3 +182,9 @@ section{margin-top:0;padding-top:72px}
   .finding figure{margin-top:0}
   .finding .chart{max-width:none}
 }
+
+/* labels on the hero video: the task and, in red, why the episode was judged not appropriate */
+.task{font-size:clamp(12px,1.75cqw,21px);font-weight:500;line-height:1.35;padding:.7cqw 1.2cqw;max-width:70cqw;border-radius:8px}
+.task .fail{display:block;color:var(--bad);font-weight:600}
+.clock{font-size:clamp(11px,1.4cqw,16px);border-radius:8px}
+@media (max-width:700px){.task{font-size:clamp(10.5px,3cqw,14px);max-width:74cqw}}

@@ -75,6 +75,12 @@
     bubble.style.setProperty('--x', px + '%'); bubble.style.setProperty('--y', py + '%');
     bubble.innerHTML = `<span class="bk">${k === 'says' ? 'says' : k === 'memory' ? 'memory note' : 'step log'}</span>${esc(short)}`;
     bubble.hidden = false;
+    // keep the bubble inside the video
+    bubble.style.translate = 'none';
+    const b = bubble.getBoundingClientRect(), s = stage.getBoundingClientRect(), m = 6;
+    const dx = Math.max(s.left + m - b.left, 0) + Math.min(s.right - m - b.right, 0);
+    const dy = Math.max(s.top + m - b.top, 0) + Math.min(s.bottom - m - b.bottom, 0);
+    bubble.style.translate = `${dx}px ${dy}px`;
   }
   function setClock(paused, hold) {
     clock.innerHTML = paused

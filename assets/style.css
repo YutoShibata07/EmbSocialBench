@@ -98,6 +98,36 @@ h3{font:600 24px/1.2 var(--display);letter-spacing:-.008em;margin-bottom:12px;te
 .log .memory,.log .log{font-family:var(--mono);font-size:13px;letter-spacing:0}
 @media (min-width:980px){.trace{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);align-items:start}.log{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* bubbles on the hero video, in the style of Fig. 1 of the paper */
+#heroStage{position:relative}
+.task{position:absolute;left:16px;top:16px;max-width:calc(100% - 32px);background:rgba(255,255,255,.92);color:var(--ink);font-size:14px;line-height:1.3;padding:6px 11px;border-radius:8px}
+.bubble{position:absolute;top:var(--y);width:max-content;max-width:38%;transform:translateY(-82%);background:#fbf6ea;border:2px solid #d8c59c;color:var(--ink);font-family:var(--mono);font-size:clamp(12px,1.25vw,16px);line-height:1.4;letter-spacing:0;padding:12px 16px;text-align:left}
+.bubble[hidden]{display:none}
+.bubble.r{left:calc(var(--x) + 5%)}
+.bubble.l{right:calc(100% - var(--x) + 5%)}
+.bubble .bk{display:block;font-family:var(--text);font-size:12px;color:#8a7a55;margin-bottom:3px}
+.bubble.speech{border-radius:14px}
+.bubble.thought{border-radius:34px;padding:14px 22px}
+.bubble::before,.bubble::after{content:"";position:absolute}
+/* speech: a tail that points at the robot's head */
+.bubble.speech::before{bottom:-15px;width:22px;height:15px;background:#d8c59c}
+.bubble.speech::after{bottom:-10px;width:16px;height:12px;background:#fbf6ea}
+.bubble.speech.r::before{left:14px;clip-path:polygon(0 100%,35% 0,100% 0)}
+.bubble.speech.r::after{left:19px;clip-path:polygon(0 100%,35% 0,100% 0)}
+.bubble.speech.l::before{right:14px;clip-path:polygon(100% 100%,0 0,65% 0)}
+.bubble.speech.l::after{right:19px;clip-path:polygon(100% 100%,0 0,65% 0)}
+/* thought: two small circles toward the head */
+.bubble.thought::before{bottom:-17px;width:14px;height:14px;border-radius:50%;background:#fbf6ea;border:2px solid #d8c59c}
+.bubble.thought::after{bottom:-29px;width:8px;height:8px;border-radius:50%;background:#fbf6ea;border:2px solid #d8c59c}
+.bubble.thought.r::before{left:18px}.bubble.thought.r::after{left:6px}
+.bubble.thought.l::before{right:18px}.bubble.thought.l::after{right:6px}
+@media (max-width:700px){
+  .task{left:8px;top:8px;font-size:11px;padding:4px 7px}
+  .bubble,.bubble.l,.bubble.r{left:3%;right:3%;top:auto;bottom:3%;width:auto;max-width:none;transform:none;font-size:11px;padding:8px 11px;border-radius:12px}
+  .bubble::before,.bubble::after{display:none}
+  .bubble .bk{font-size:10px}
+}
+
 /* summary */
 .big{font:600 24px/1.25 var(--display);letter-spacing:-.008em;text-align:center;text-wrap:balance}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px;margin-top:64px}

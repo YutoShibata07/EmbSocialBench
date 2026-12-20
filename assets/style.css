@@ -200,3 +200,9 @@ section.full>p.outcome{margin-top:8px}
 .brief dt.bad{color:var(--bad)}
 .brief dd{font-weight:500}
 @media (min-width:735px){.brief{font-size:22px}}
+
+/* smaller page title */
+h1{font-size:28px;line-height:1.12;max-width:20em;margin-inline:auto}
+@media (min-width:735px){h1{font-size:40px}}
+.head{padding-top:112px}
+.authors{margin-top:24px;font-size:18px}

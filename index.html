@@ -10,10 +10,20 @@
 <meta property="og:image" content="assets/video/astra_avoid.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+
+<nav class="topbar">
+  <a class="name" href="#top">EmbSocialBench</a>
+  <a href="#rollouts">Rollouts</a>
+  <a href="#results">Results</a>
+  <a href="#findings">Findings</a>
+  <a href="#benchmark">Benchmark</a>
+  <a href="#video">Video</a>
+  <a href="#cite">BibTeX</a>
+</nav>
 
 <main>
 
@@ -37,7 +47,7 @@
   <p class="version">This page describes version 0 of EmbSocialBench. More data is coming.</p>
 </header>
 
-<section class="wide">
+<section class="full">
   <div class="stage" id="heroStage">
     <video id="heroVideo" muted playsinline preload="auto" poster="assets/video/astra_avoid.jpg"></video>
     <p class="task" id="heroTask"></p>
@@ -47,7 +57,7 @@
   <div class="tabs" id="tabs" role="tablist" aria-label="Rollouts"></div>
   <p class="scene"><b id="heroModel"></b> <span id="heroScene"></span> <span class="outcome" id="heroOutcome"></span></p>
   <table class="log" id="heroLog"></table>
-  <p class="note">Rollouts play at simulation speed, without sound. The video pauses while a line of the agent is shown in a bubble. The bubbles show excerpts, and the table gives the full speech and memory notes with the simulated time at which the agent produced them.</p>
+  <p class="note">Rollouts play at simulation speed, without sound. The video pauses while a line of the agent is shown in a bubble, and the first clip changes camera once. The bubbles show excerpts, and the table gives the full speech and memory notes with the simulated time at which the agent produced them.</p>
 </section>
 
 <section>

@@ -351,3 +351,17 @@ section.full{padding-bottom:28px}
 #video{padding-block:36px}
 #abstract{padding-block:36px 64px}
 #rollouts{padding-top:64px}
+
+/* tighter vertical rhythm for the rest of the page */
+:root{--sec:52px}
+@media (min-width:735px){:root{--sec:64px}}
+.finding{margin-top:44px}
+h2+div>.finding:first-child{margin-top:32px}
+@media (min-width:735px){.finding{margin-top:56px;gap:36px}h2+div>.finding:first-child{margin-top:36px}}
+#benchmark h3:not(.text h3){margin-top:56px}
+.charts{margin-top:32px}
+.track{margin-top:28px}
+#video .stage{margin-top:26px}
+.pairs{margin-top:24px}
+#findings{padding-bottom:36px}
+#benchmark{padding-top:36px}

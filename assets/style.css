@@ -254,3 +254,6 @@ section h2,section h3{text-align:left}
 #chartNotice .bar-row,#chartSplit .bar-row,#plando .bar-row,#chartNotice .axis,#chartSplit .axis,#plando .axis{grid-template-columns:142px 1fr}
 #chartNotice .legend,#chartSplit .legend,#plando .legend{margin-left:154px}
 @media (max-width:520px){#chartNotice .bar-row,#chartSplit .bar-row,#plando .bar-row,#chartNotice .axis,#chartSplit .axis,#plando .axis{grid-template-columns:128px 1fr}#chartNotice .legend,#chartSplit .legend,#plando .legend{margin-left:140px}}
+
+/* words of the agent quoted in running text */
+.q{color:var(--ink);background:#fbf1d6;border-radius:4px;padding:.08em .3em;-webkit-box-decoration-break:clone;box-decoration-break:clone}

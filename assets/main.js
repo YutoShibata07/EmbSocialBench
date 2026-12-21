@@ -150,7 +150,7 @@
       'It leaves the box on the floor and stays with the two people.']];
   $('#wall').innerHTML = WALL.map(([id, m, people, k, q, d]) =>
     `<figure><div class="vid"><video class="auto" muted loop playsinline preload="none" poster="assets/video/${id}.jpg" src="assets/video/${id}.mp4"></video><p class="model">${badge(m)}</p></div>` +
-    `<figcaption><b>${m}.</b> ${people} ${k === 'memory' ? 'Its note reads' : 'It says'} <span class="${k}">${quote(k, q)}</span>${k === 'memory' && !q.endsWith('.') ? '.' : ''} ${d}</figcaption></figure>`).join('');
+    `<figcaption><b>${m}.</b> ${people} ${k === 'memory' ? 'Its note reads' : 'It says'} <span class="q ${k}">“${esc(q)}”</span> ${d}</figcaption></figure>`).join('');
 
   const track = $('#wall');
   const step = dir => track.scrollBy({ left: dir * ($('figure', track).offsetWidth + 20), behavior: reduced ? 'auto' : 'smooth' });

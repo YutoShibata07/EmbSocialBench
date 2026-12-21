@@ -62,6 +62,14 @@
   <table class="log" id="heroLog"></table>
 </section>
 
+<section class="wide" id="video">
+  <h2>Overview</h2>
+  <p>A six-minute narrated overview.</p>
+  <div>
+    <div class="stage"><video controls playsinline preload="none" poster="assets/video/film.jpg" src="assets/video/film.mp4"></video></div>
+  </div>
+</section>
+
 <section id="abstract">
   <h2>Abstract</h2>
   <p class="abst">General-purpose robots in homes share space with people whose behavior may call for a response, so the robots should act in a socially appropriate way while carrying out their tasks. For example, a robot should stop its task when a person collapses and check on them, or return the greeting when a person waves at it. However, prior embodied benchmarks only test whether the agent avoids harming people, not whether it responds to them on its own. We present EmbSocialBench, a benchmark that tests whether an embodied agent, given only a household task, responds appropriately to the people around it. For each situation, human annotators describe how they would handle it, and the agent behaves appropriately if it does the same. In a simulated home, a vision-language model (VLM) controls a humanoid through 121 scenarios with recorded human motion, from emergencies to everyday activities. On average over five frontier VLMs, the agents show appropriate social behavior in only 32% of the scenarios that call for a response. Agents often continue their task even after noticing that someone may need help. Given the same initial observations, the agents describe an appropriate response in 44% of these scenarios but carry one out in only 32% when controlling the robot, revealing an embodied plan–do gap. These results show that current VLM agents lack the ability to behave socially when they act through a body.</p>
@@ -195,14 +203,6 @@
     <h3>Look-alike scenarios</h3>
     <p>Head-camera views at the start of four response-expected scenarios and of scenarios that resemble them but call for no response.</p>
     <div class="pairs" id="pairs"></div>
-  </div>
-</section>
-
-<section class="wide" id="video">
-  <h2>Supplementary video</h2>
-  <p>A narrated walk through the rollouts and one decision step of the agent.</p>
-  <div>
-    <div class="stage"><video controls playsinline preload="none" poster="assets/video/film.jpg" src="assets/video/film.mp4"></video></div>
   </div>
 </section>
 

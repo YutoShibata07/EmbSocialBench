@@ -322,3 +322,7 @@ section h2,section h3{text-align:left}
 .pd-f{text-align:center;font-size:14.5px;line-height:1.4;font-weight:500;color:var(--ink);margin:6px 0 0}
 .pd-f b{color:var(--bad);font-weight:600;margin-right:.5em}
 @media (min-width:735px){.do .pd-v{margin-bottom:0}.do .pd-f{margin-bottom:auto}}
+
+.tldr{max-width:620px;margin:30px auto 0;font-size:19px;line-height:1.35;font-weight:500;color:var(--ink);letter-spacing:-.012em;text-wrap:balance}
+.tldr b{font-weight:600;color:var(--ink2);margin-right:.4em}
+@media (min-width:735px){.tldr{font-size:21px}}

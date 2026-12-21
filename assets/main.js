@@ -200,7 +200,11 @@
     $('#pairPrev').onclick = () => go(-1);
     $('#pairNext').onclick = () => go(1);
     pt.tabIndex = 0;
-    pt.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
+    pt.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });    // only the pair in the middle is shown at full strength
+    const figs = $$('figure', pt); figs[0].classList.add('on'); pt.classList.add('fade');
+    const pairIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.intersectionRatio > .6)),
+      { root: pt, threshold: [0, .6, 1] });
+    figs.forEach(f => pairIO.observe(f));
   }
 
   /* Copy button of the BibTeX block */

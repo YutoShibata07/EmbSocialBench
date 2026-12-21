@@ -341,3 +341,7 @@ section h2,section h3{text-align:left}
 .pairs figcaption{font-size:15px;margin-top:10px}
 .pairs figcaption b{font-size:15px}
 .arrows.mid{justify-content:center}
+
+.pairs.fade figure{opacity:.18;transition:opacity .3s}
+.pairs.fade figure.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.pairs.fade figure{transition:none}}

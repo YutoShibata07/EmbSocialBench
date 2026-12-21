@@ -365,3 +365,6 @@ h2+div>.finding:first-child{margin-top:32px}
 .pairs{margin-top:24px}
 #findings{padding-bottom:36px}
 #benchmark{padding-top:36px}
+
+.pd-h{display:flex;align-items:center;justify-content:center;gap:7px}
+.pd-h svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}

@@ -345,3 +345,9 @@ section h2,section h3{text-align:left}
 .pairs.fade figure{opacity:.18;transition:opacity .3s}
 .pairs.fade figure.on{opacity:1}
 @media (prefers-reduced-motion:reduce){.pairs.fade figure{transition:none}}
+
+/* less space between the first video, the overview, the abstract and the rollouts */
+section.full{padding-bottom:28px}
+#video{padding-block:36px}
+#abstract{padding-block:36px 64px}
+#rollouts{padding-top:64px}

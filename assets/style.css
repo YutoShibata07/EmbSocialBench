@@ -236,3 +236,14 @@ h1{font-size:28px;line-height:1.12;max-width:20em;margin-inline:auto}
 
 /* the labels on the hero video let clicks through to the player controls */
 #heroStage .model,#heroStage .clock,#heroStage .bubble,#heroStage .verdict{pointer-events:none}
+
+/* one column: text and videos share the same width */
+:root{--w:760px}
+.topbar{width:min(980px,calc(100% - 20px))}
+#heroStage,#video .stage{max-width:none}
+section>p,#benchmark h3+p,section>p.scene{max-width:none;text-align:left;text-wrap:wrap}
+#benchmark h3:not(.text h3){text-align:left}
+section h2,section h3{text-align:left}
+#abstract .abst{max-width:none}
+.bib{max-width:none}
+.arrows{justify-content:flex-start}

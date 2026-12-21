@@ -326,3 +326,7 @@ section h2,section h3{text-align:left}
 .tldr{max-width:620px;margin:30px auto 0;font-size:19px;line-height:1.35;font-weight:500;color:var(--ink);letter-spacing:-.012em;text-wrap:balance}
 .tldr b{font-weight:600;color:var(--ink2);margin-right:.4em}
 @media (min-width:735px){.tldr{font-size:21px}}
+
+/* authors: three per line */
+.authors .brk{flex-basis:100%;height:0}
+@media (max-width:520px){.authors .brk{display:none}}

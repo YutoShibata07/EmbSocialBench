@@ -304,3 +304,17 @@ section h2,section h3{text-align:left}
 /* Plan and Do labels on one line at the top; the video stays centred below its label */
 .chat,.do{justify-content:flex-start}
 @media (min-width:735px){.do video{margin-top:auto}.do .pd-v{margin-bottom:auto}}
+
+/* chat look for the plan */
+.chat .row{display:flex;gap:8px;margin-top:6px}
+.chat .row.me{justify-content:flex-end}
+.chat .row.ai{align-items:flex-end;margin-top:16px}
+.chat .att{width:62%;border-radius:18px;display:block}
+.chat .bub{margin:0;font-size:14.5px;line-height:1.42;letter-spacing:0;padding:10px 14px;border-radius:18px}
+.chat .bub p{margin:0}.chat .bub p+p{margin-top:8px}
+.chat .me .bub{max-width:82%;background:var(--blue);color:#fff;border-bottom-right-radius:5px}
+.chat .ai .bub{background:#e6e6ea;color:var(--ink);border-bottom-left-radius:5px}
+.chat .av{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
+.chat .av svg{width:17px;height:17px}
+.chat .nm{margin:0 0 4px 12px;font-size:12px;color:var(--ink2);font-weight:500;letter-spacing:0}
+.chat .pd-v{margin-top:14px}

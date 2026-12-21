@@ -275,3 +275,21 @@ section h2,section h3{text-align:left}
 #plando .bar span{font-size:15px}
 #plando .mdl svg{width:19px;height:19px}
 @media (max-width:520px){#plando{padding:22px 18px}#plando .bar-row,#plando .axis{grid-template-columns:138px 1fr}#plando .bar-row{font-size:14px}#plando .legend{margin-left:150px}}
+
+/* plan (chat) next to do (video) */
+.pd{display:grid;gap:28px 24px;align-items:start}
+@media (min-width:735px){.pd{grid-template-columns:1fr 1fr}}
+.pd-h{font-size:15px;font-weight:600;color:var(--ink2);margin:0 0 10px}
+.chat{display:flex;flex-direction:column}
+.msg{border-radius:20px;padding:12px 15px;font-size:14.5px;line-height:1.42;letter-spacing:0;color:var(--ink)}
+.msg p{margin:0}.msg p+p{margin-top:8px}
+.msg.ask{align-self:flex-end;max-width:88%;background:var(--fill);border-bottom-right-radius:6px}
+.msg.ask img{display:block;width:100%;border-radius:12px;margin-bottom:9px}
+.msg.ans{align-self:flex-start;max-width:94%;background:var(--page);border:1px solid var(--line);border-bottom-left-radius:6px;margin-top:10px}
+.msg .who{display:flex;align-items:center;gap:6px;font-weight:600;font-size:13.5px}
+.msg .who svg{width:15px;height:15px}
+.do{margin:0}
+.do video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px;display:block}
+.do figcaption{font-size:14.5px;line-height:1.5;color:var(--ink2);margin-top:10px}
+.pd-v{font-size:14.5px;font-weight:600;margin:10px 0 0}
+.pd-v.ok{color:var(--good)}.pd-v.no{color:var(--bad)}

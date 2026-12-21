@@ -264,3 +264,14 @@ section h2,section h3{text-align:left}
 
 .track figcaption .why{display:block;color:var(--ink);font-weight:500;margin-bottom:8px}
 .track figcaption .why b{color:var(--bad);font-weight:600;margin-right:.5em}
+
+/* plan and do chart: full column width, larger marks */
+.finding.stack{grid-template-columns:1fr;gap:28px}
+#plando{padding:32px 36px 28px}
+#plando .bar-row{font-size:17px;margin-bottom:16px;grid-template-columns:180px 1fr}
+#plando .axis{grid-template-columns:180px 1fr;font-size:14px}
+#plando .legend{margin-left:192px;font-size:15px;margin-bottom:18px}
+#plando .bar{height:20px}
+#plando .bar span{font-size:15px}
+#plando .mdl svg{width:19px;height:19px}
+@media (max-width:520px){#plando{padding:22px 18px}#plando .bar-row,#plando .axis{grid-template-columns:138px 1fr}#plando .bar-row{font-size:14px}#plando .legend{margin-left:150px}}

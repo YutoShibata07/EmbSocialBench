@@ -212,10 +212,6 @@
       visible = e.isIntersecting;
       if (!visible) v.pause(); else if (!holding) v.play().catch(() => {});
     }), { threshold: .35 }).observe(stage);
-    const duo = $$('#duo video');   // the two agents on the same scenario stay in step
-    new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { duo[1].currentTime = duo[0].currentTime; duo.forEach(d => d.play().catch(() => {})); }
-      else duo.forEach(d => d.pause());
-    }), { threshold: .3 }).observe($('#duo'));
+
   }
 })();

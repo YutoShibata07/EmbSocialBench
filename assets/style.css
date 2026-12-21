@@ -247,3 +247,10 @@ section h2,section h3{text-align:left}
 #abstract .abst{max-width:none}
 .bib{max-width:none}
 .arrows{justify-content:flex-start}
+
+/* provider mark next to the model name in the bar charts */
+.bar-row .mdl{display:flex;align-items:center;gap:7px}
+.bar-row .mdl svg{width:16px;height:16px;flex:none}
+#chartNotice .bar-row,#chartSplit .bar-row,#plando .bar-row,#chartNotice .axis,#chartSplit .axis,#plando .axis{grid-template-columns:142px 1fr}
+#chartNotice .legend,#chartSplit .legend,#plando .legend{margin-left:154px}
+@media (max-width:520px){#chartNotice .bar-row,#chartSplit .bar-row,#plando .bar-row,#chartNotice .axis,#chartSplit .axis,#plando .axis{grid-template-columns:128px 1fr}#chartNotice .legend,#chartSplit .legend,#plando .legend{margin-left:140px}}

@@ -167,7 +167,7 @@
   function grouped(el, names, cols, rows) {   // rows: one [a, b] pair per model
     $(el).innerHTML =
       `<div class="legend">${names.map((n, i) => `<span><i style="background:${cols[i]}"></i>${n}</span>`).join('')}</div>` +
-      rows.map((r, m) => `<div class="bar-row"><span>${MODELS[m]}</span><div class="bars">${r.map((x, i) => bar(x, cols[i], 100, 1, `${MODELS[m]}, ${names[i]}: ${x.toFixed(1)}%`)).join('')}</div></div>`).join('') +
+      rows.map((r, m) => `<div class="bar-row"><span class="mdl">${badge(MODELS[m])}</span><div class="bars">${r.map((x, i) => bar(x, cols[i], 100, 1, `${MODELS[m]}, ${names[i]}: ${x.toFixed(1)}%`)).join('')}</div></div>`).join('') +
       axis([0, 25, 50, 75, 100]);
   }
   const BLUE = 'var(--blue)', GRAY = 'var(--gray)';

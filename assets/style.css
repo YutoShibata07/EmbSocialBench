@@ -261,3 +261,6 @@ section h2,section h3{text-align:left}
 /* cards: model name with its mark above the text, not on the video */
 .track figcaption .who{display:flex;align-items:center;gap:7px;color:var(--ink);font-weight:600;font-size:1.08em;margin-bottom:6px}
 .track figcaption .who svg{width:1.15em;height:1.15em;flex:none}
+
+.track figcaption .why{display:block;color:var(--ink);font-weight:500;margin-bottom:8px}
+.track figcaption .why b{color:var(--bad);font-weight:600;margin-right:.5em}

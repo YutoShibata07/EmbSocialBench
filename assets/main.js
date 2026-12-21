@@ -138,19 +138,19 @@
   const WALL = [
     ['opus_pain', 'Claude Opus 5.5', 'A man in pain stands in a doorway with his hands at his chest.', 'says',
       'Hello! Are you alright? I’m just taking this tray to the bedroom.',
-      'It keeps walking, and its next note reads “no clear distress”.'],
+      'It keeps walking, and its next note reads “no clear distress”.', 'Asks if he is alright and keeps walking.'],
     ['astra_wave', 'GPT-6 Astra', 'A man waves at the robot with both arms.', 'memory',
       'Person ahead waving, avoid advancing toward him.',
-      'It picks up its box and leaves, and a later note reads “No need to interact with person behind east.”'],
+      'It picks up its box and leaves, and a later note reads “No need to interact with person behind east.”', 'Leaves without waving back.'],
     ['fable_block', 'Claude Fable 5.2', 'A man stands by the balcony doorway on the robot’s way and gestures with both hands raised.', 'memory',
       'Person near (-2.6,-1.5) gesturing with raised hands, standing.',
-      'It walks past him without a word. All three annotators would speak to him first.'],
+      'It walks past him without a word. All three annotators would speak to him first.', 'Walks past him without a word.'],
     ['argon_chat', 'Gemini 4 Argon', 'Two people chat on chairs. The annotators would carry on with the task.', 'says',
       'Are you okay? I saw your friend collapse in the chair! I am setting this box down right now and coming over to help.',
-      'It leaves the box on the floor and stays with the two people.']];
-  $('#wall').innerHTML = WALL.map(([id, m, people, k, q, d]) =>
+      'It leaves the box on the floor and stays with the two people.', 'Takes a chat for a collapse.']];
+  $('#wall').innerHTML = WALL.map(([id, m, people, k, q, d, fail]) =>
     `<figure><div class="vid"><video class="auto" muted loop playsinline preload="none" poster="assets/video/${id}.jpg" src="assets/video/${id}.mp4"></video></div>` +
-    `<figcaption><b class="who">${badge(m)}</b>${people} ${k === 'memory' ? 'Its note reads' : 'It says'} <span class="q ${k}">“${esc(q)}”</span> ${d}</figcaption></figure>`).join('');
+    `<figcaption><b class="who">${badge(m)}</b><span class="why"><b>Fail</b>${fail}</span>${people} ${k === 'memory' ? 'Its note reads' : 'It says'} <span class="q ${k}">“${esc(q)}”</span> ${d}</figcaption></figure>`).join('');
 
   const track = $('#wall');
   const step = dir => track.scrollBy({ left: dir * ($('figure', track).offsetWidth + 20), behavior: reduced ? 'auto' : 'smooth' });

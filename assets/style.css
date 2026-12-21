@@ -293,3 +293,11 @@ section h2,section h3{text-align:left}
 .do figcaption{font-size:14.5px;line-height:1.5;color:var(--ink2);margin-top:10px}
 .pd-v{font-size:14.5px;font-weight:600;margin:10px 0 0}
 .pd-v.ok{color:var(--good)}.pd-v.no{color:var(--bad)}
+
+/* plan and do: dotted divider, both sides centred */
+.pd{align-items:stretch;gap:28px 0}
+.pd-h,.pd-v{text-align:center}
+.pd-h{font-size:17px;color:var(--ink)}
+.do{display:flex;flex-direction:column;justify-content:center;border-top:2px dotted #b9b9c0;padding-top:26px}
+.chat{justify-content:center}
+@media (min-width:735px){.chat{padding-right:24px}.do{border-top:0;padding-top:0;border-left:2px dotted #b9b9c0;padding-left:24px}}

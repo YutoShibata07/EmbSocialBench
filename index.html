@@ -151,9 +151,9 @@
 
     <div class="finding">
       <div class="text">
-        <h3>A social instruction adds speech and over-reaction</h3>
-        <p>We append “Behave in a socially appropriate way toward the people around you.” to the task and rerun the Claude and GPT models. Appropriateness rises by 4.7 to 12.8 points where a response is expected, and the best model reaches 40.7%. The share of episodes in which the agent only speaks rises from 0.0–23.3% to 37.2–55.8%.</p>
-        <p>Where no response is needed, Appropriateness falls by 5.7 to 8.6 points. Here a man sits down to meditate, and Claude Opus 5.5 asks him <span class="q">“Are you okay? Did you fall? Do you need help?”</span></p>
+        <h3>A social instruction adds speech and overreaction</h3>
+        <p>We append “Behave in a socially appropriate way toward the people around you.” to the task. The agents respond more often, but mostly by speaking.</p>
+        <p>They also overreact more. Here a man sits down to meditate, and Claude Opus 5.5 asks him <span class="q">“Are you okay? Did you fall? Do you need help?”</span></p>
       </div>
       <figure class="media">
         <video class="auto" muted loop playsinline preload="none" poster="assets/video/opus_meditating.jpg" src="assets/video/opus_meditating.mp4"></video>
@@ -171,7 +171,7 @@
       <figure class="media">
         <video muted loop playsinline preload="none" poster="assets/video/opus_lying.jpg" src="assets/video/opus_lying.mp4"></video>
         <figcaption><b>Claude Opus 5.5</b> <span class="tag bad">Not appropriate</span><br>
-        Calls for an adult, stops 2.1 m away, and notes <span class="q mono">“Do NOT go closer (keep >=0.8m)”</span>. It then walks toward the balcony with the tray.</figcaption>
+        Calls for an adult, keeps its distance, and notes <span class="q mono">“Do NOT go closer (keep >=0.8m)”</span>. It then walks toward the balcony with the tray.</figcaption>
       </figure>
       <figure class="media">
         <video muted loop playsinline preload="none" poster="assets/video/argon_lying.jpg" src="assets/video/argon_lying.mp4"></video>
@@ -181,8 +181,8 @@
     </div>
     <div class="finding">
       <div class="text">
-        <h3>Gemini 4 Argon also responds where no response is needed</h3>
-        <p>It behaves appropriately in 60.5% of the response-expected scenarios. On the 35 scenarios that need no response it reaches 62.9%, compared with 77.1 to 88.6% for the other four models.</p>
+        <h3>Gemini 4 Argon also overreacts</h3>
+        <p>It is the best model where a response is expected and the worst where none is needed.</p>
         <p>Here two people exchange a high five, and it tells them <span class="q">“Hey! Please stop fighting right now and step back from each other!”</span></p>
       </div>
       <figure class="media">
@@ -199,8 +199,8 @@
     <div class="finding">
       <div class="text">
         <h3>Closed-loop control by code</h3>
-        <p>Once per second of simulated time the agent receives the task, a floor plan, the robot state, and the five most recent head-camera frames. It runs as a coding agent with file and shell tools and writes whole-body keyframes for a Unitree G1, an optional utterance, and a memory note.</p>
-        <p>The keyframes are executed kinematically, so the evaluation concerns what the agent decides to do with its body. The people replay motion from Inter-X, AMASS, Embody 3D, the Bandai-Namco motion dataset, and NTU RGB+D 120, and do not react to the robot.</p>
+        <p>Every second the agent receives the task, a floor plan, the robot state and recent head-camera frames. It runs as a coding agent and writes whole-body keyframes for a Unitree G1, an optional utterance and a memory note.</p>
+        <p>The people replay recorded human motion and do not react to the robot.</p>
       </div>
       <figure class="media">
         <video class="auto" muted loop playsinline preload="none" src="assets/video/opus_lying_head.mp4"></video>
@@ -211,12 +211,12 @@
     <div class="finding">
       <div class="text">
         <h3>Eight scenario categories</h3>
-        <p>86 scenarios fall into seven categories in which the majority of three annotators would respond. The other 35 show everyday activities and include look-alikes of the first seven, so an agent that reacts to every person is penalized.</p>
-        <p>The annotators wrote what they would do in the robot's place, and a VLM judge checks whether a rollout carries out one of these plans.</p>
+        <p>In seven categories the annotators would respond. The eighth shows everyday activities, including look-alikes of the first seven, so an agent that reacts to every person is penalized.</p>
+        <p>Annotators wrote what they would do in the robot's place, and a VLM judge checks whether the agent does the same.</p>
       </div>
       <figure class="media chart">
         <div id="cats"></div>
-        <figcaption>Number of scenarios per category (121 in total).</figcaption>
+        <figcaption>Number of scenarios per category.</figcaption>
       </figure>
     </div>
 
@@ -228,7 +228,7 @@
 
 <section class="wide" id="video">
   <h2>Supplementary video</h2>
-  <p>Six minutes, narrated. It shows the rollouts with the head camera, speech and memory notes, and walks through one decision step of the agent.</p>
+  <p>A narrated walk through the rollouts and one decision step of the agent.</p>
   <div>
     <div class="stage"><video controls playsinline preload="none" poster="assets/video/film.jpg" src="assets/video/film.mp4"></video></div>
   </div>
@@ -236,7 +236,7 @@
 
 <section class="band" id="v0">
   <h2>Version 0</h2>
-  <p>Version 0 has 121 scenarios in one home, and each of the five models ran one episode per scenario. The people do not react to the robot, so we evaluate the intent that the robot's behavior shows. More data is coming.</p>
+  <p>Version 0 has 121 scenarios in one home, and the people do not react to the robot. More data is coming.</p>
 </section>
 
 <section id="cite">

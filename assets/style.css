@@ -301,3 +301,6 @@ section h2,section h3{text-align:left}
 .do{display:flex;flex-direction:column;justify-content:center;border-top:2px dotted #b9b9c0;padding-top:26px}
 .chat{justify-content:center}
 @media (min-width:735px){.chat{padding-right:24px}.do{border-top:0;padding-top:0;border-left:2px dotted #b9b9c0;padding-left:24px}}
+/* Plan and Do labels on one line at the top; the video stays centred below its label */
+.chat,.do{justify-content:flex-start}
+@media (min-width:735px){.do video{margin-top:auto}.do .pd-v{margin-bottom:auto}}

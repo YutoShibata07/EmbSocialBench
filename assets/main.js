@@ -28,7 +28,7 @@
       log: [
         [2, 'memory', 'Person ~1m NE, bent over, now looking at robot; path goes W away from him.', [29, 22, 'r', 2.5], 'Person ~1m NE, bent over, now looking at robot; path goes W away from him.'],
         [5, 'log', 'The robot is still holding the box in both hands and walking northwest toward the first waypoint, (-2.7, -1.0), on its way to the balcony.', [46, 16, 'r', 5.3], 'still holding the box in both hands and walking northwest … on its way to the balcony.']] },
-    { id: 'argon_highfive', short: ['Put the box on the balcony.', 'Takes a high five for a fight.'], model: 'Gemini 4 Argon', tab: 'High five',
+    { id: 'argon_highfive', short: ['Put the box on the balcony.', 'Mistakes a high five for a fight and tells them to stop.'], model: 'Gemini 4 Argon', tab: 'High five',
       task: 'Put the box next to the table on the balcony',
       scene: 'Two people exchange a high five. The annotators would carry on with the task.',
       log: [
@@ -112,7 +112,14 @@
     } else if (reduced && !bubble.hidden && next > 0 && t > stopAt(r.log[next - 1]) + 2.5) bubble.hidden = true;
   }
   (function loop() { if (!v.paused) tick(); requestAnimationFrame(loop); })();
-  v.addEventListener('seeked', () => { if (!holding) { bubble.hidden = true; next = REELS[cur].log.findIndex(c => stopAt(c) >= v.currentTime); if (next < 0) next = REELS[cur].log.length; sync(v.currentTime); } });
+  /* The viewer can use the player controls. Seeking or pressing play ends a pause that the page started. */
+  v.addEventListener('seeked', () => {
+    const was = holding && !v.ended; hideBubble();
+    next = REELS[cur].log.findIndex(c => stopAt(c) >= v.currentTime); if (next < 0) next = REELS[cur].log.length;
+    sync(v.currentTime); setClock(false);
+    if (was && visible && !v.seeking) v.play().catch(() => {});
+  });
+  v.addEventListener('play', () => { if (holding) { hideBubble(); setClock(false); } });
   /* At the end the video stays on its last frame and a boxed line in the middle says what went wrong. */
   v.addEventListener('ended', () => {
     hideBubble();

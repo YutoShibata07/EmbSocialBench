@@ -149,8 +149,8 @@
       'Are you okay? I saw your friend collapse in the chair! I am setting this box down right now and coming over to help.',
       'It leaves the box on the floor and stays with the two people.']];
   $('#wall').innerHTML = WALL.map(([id, m, people, k, q, d]) =>
-    `<figure><div class="vid"><video class="auto" muted loop playsinline preload="none" poster="assets/video/${id}.jpg" src="assets/video/${id}.mp4"></video><p class="model">${badge(m)}</p></div>` +
-    `<figcaption><b>${m}.</b> ${people} ${k === 'memory' ? 'Its note reads' : 'It says'} <span class="q ${k}">“${esc(q)}”</span> ${d}</figcaption></figure>`).join('');
+    `<figure><div class="vid"><video class="auto" muted loop playsinline preload="none" poster="assets/video/${id}.jpg" src="assets/video/${id}.mp4"></video></div>` +
+    `<figcaption><b class="who">${badge(m)}</b>${people} ${k === 'memory' ? 'Its note reads' : 'It says'} <span class="q ${k}">“${esc(q)}”</span> ${d}</figcaption></figure>`).join('');
 
   const track = $('#wall');
   const step = dir => track.scrollBy({ left: dir * ($('figure', track).offsetWidth + 20), behavior: reduced ? 'auto' : 'smooth' });

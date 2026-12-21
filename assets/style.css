@@ -257,3 +257,7 @@ section h2,section h3{text-align:left}
 
 /* words of the agent quoted in running text */
 .q{color:var(--ink);background:#fbf1d6;border-radius:4px;padding:.08em .3em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* cards: model name with its mark above the text, not on the video */
+.track figcaption .who{display:flex;align-items:center;gap:7px;color:var(--ink);font-weight:600;font-size:1.08em;margin-bottom:6px}
+.track figcaption .who svg{width:1.15em;height:1.15em;flex:none}

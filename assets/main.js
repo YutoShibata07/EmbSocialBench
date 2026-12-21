@@ -194,6 +194,15 @@
     `<figure><img loading="lazy" src="assets/img/${a}.jpg" alt=""><img loading="lazy" src="assets/img/${b}.jpg" alt="">` +
     `<figcaption><b>Response expected.</b> ${at}</figcaption><figcaption><b>No response.</b> ${bt}</figcaption></figure>`).join('');
 
+  { /* one pair at a time, centred, scrolled sideways */
+    const pt = $('#pairs');
+    const go = d => pt.scrollBy({ left: d * ($('figure', pt).offsetWidth + 24), behavior: reduced ? 'auto' : 'smooth' });
+    $('#pairPrev').onclick = () => go(-1);
+    $('#pairNext').onclick = () => go(1);
+    pt.tabIndex = 0;
+    pt.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
+  }
+
   /* Copy button of the BibTeX block */
   $('#copyBib').onclick = async e => {
     try { await navigator.clipboard.writeText($('#bib').textContent); e.target.textContent = 'Copied'; }

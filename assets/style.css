@@ -333,3 +333,11 @@ section h2,section h3{text-align:left}
 
 .capfail{display:block;margin-top:4px;color:var(--ink);font-weight:500}
 .capfail b{color:var(--bad);font-weight:600;margin-right:.5em}
+
+/* look-alike pairs: a sideways track, each pair snaps to the centre */
+.pairs{--pw:min(var(--w),calc(100vw - 2*var(--gut)));display:flex;grid-template-columns:none;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - var(--pw)/2);scroll-padding-inline:calc(50vw - var(--pw)/2)}
+.pairs::-webkit-scrollbar{display:none}
+.pairs figure{flex:0 0 var(--pw);scroll-snap-align:center;scroll-snap-stop:always;margin:0;gap:0 14px}
+.pairs figcaption{font-size:15px;margin-top:10px}
+.pairs figcaption b{font-size:15px}
+.arrows.mid{justify-content:center}

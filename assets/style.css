@@ -368,3 +368,8 @@ h2+div>.finding:first-child{margin-top:32px}
 
 .pd-h{display:flex;align-items:center;justify-content:center;gap:7px}
 .pd-h svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* embedded paper PDF */
+.paperframe{margin-top:32px;border-radius:var(--r);overflow:hidden;background:var(--band);border:1px solid var(--line)}
+.paperframe iframe{display:block;width:100%;height:min(1100px,86vh);border:0}
+@media (max-width:700px){.paperframe iframe{height:70vh}}
